@@ -17,6 +17,7 @@ public class PessoaService implements PessoaServicePort {
 
   @Override
   public PessoaBO salvar(PessoaBO pessoaBO) {
+    pessoaBO.validarCadastro();
     return pessoaRepositoryPort.salvar(pessoaBO);
   }
 

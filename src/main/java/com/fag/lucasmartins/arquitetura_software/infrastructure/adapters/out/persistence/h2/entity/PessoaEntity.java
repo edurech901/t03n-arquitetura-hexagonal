@@ -1,27 +1,48 @@
 package com.fag.lucasmartins.arquitetura_software.infrastructure.adapters.out.persistence.h2.entity;
 
 import java.time.LocalDate;
+import java.util.UUID;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
+
+import org.hibernate.annotations.GenericGenerator;
+import org.hibernate.annotations.Type;
 
 @Entity
 @Table(name = "pessoa")
 public class PessoaEntity {
   @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private Integer id;
+  @GeneratedValue(generator = "UUID")
+  @GenericGenerator(name = "UUID", strategy = "org.hibernate.id.UUIDGenerator")
+  @Type(type = "uuid-char")
+  @Column(nullable = false, updatable = false, length = 36)
+  private UUID id;
+
+  @Column(nullable = false)
   private String nomeCompleto;
+
+  @Column(nullable = false, length = 11)
   private String cpf;
+
+  @Column(nullable = false)
   private LocalDate dataNascimento;
+
+  @Column(nullable = false)
   private String email;
+
+  @Column(nullable = false, length = 11)
   private String telefone;
 
-  public Integer getId() {
+  public UUID getId() {
     return id;
+  }
+
+  public void setId(UUID id) {
+    this.id = id;
   }
 
   public String getNomeCompleto() {
@@ -63,5 +84,4 @@ public class PessoaEntity {
   public void setTelefone(String telefone) {
     this.telefone = telefone;
   }
-
 }

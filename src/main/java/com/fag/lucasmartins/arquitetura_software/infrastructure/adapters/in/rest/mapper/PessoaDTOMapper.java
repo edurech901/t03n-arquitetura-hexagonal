@@ -10,6 +10,7 @@ public class PessoaDTOMapper {
 
   public static PessoaDTO toDto(PessoaBO bo) {
     PessoaDTO pessoaDTO = new PessoaDTO();
+    pessoaDTO.setId(bo.getId());
     pessoaDTO.setNomeCompleto(bo.getNomeCompleto());
     pessoaDTO.setCpf(bo.getCpf());
     pessoaDTO.setDataNascimento(bo.getDataNascimento());
@@ -19,12 +20,12 @@ public class PessoaDTOMapper {
   }
 
   public static PessoaBO toBO(PessoaDTO dto) {
-    PessoaBO pessoaBO = new PessoaBO();
-    pessoaBO.setNomeCompleto(dto.getNomeCompleto());
-    pessoaBO.setCpf(dto.getCpf());
-    pessoaBO.setDataNascimento(dto.getDataNascimento());
-    pessoaBO.setEmail(dto.getEmail());
-    pessoaBO.setTelefone(dto.getTelefone());
-    return pessoaBO;
+    return new PessoaBO(
+        dto.getId(),
+        dto.getNomeCompleto(),
+        dto.getCpf(),
+        dto.getDataNascimento(),
+        dto.getEmail(),
+        dto.getTelefone());
   }
 }

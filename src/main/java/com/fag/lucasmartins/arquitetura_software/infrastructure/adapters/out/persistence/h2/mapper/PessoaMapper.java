@@ -10,6 +10,7 @@ public class PessoaMapper {
 
   public static PessoaEntity toEntity(PessoaBO pessoaBO) {
     PessoaEntity pessoaEntity = new PessoaEntity();
+    pessoaEntity.setId(pessoaBO.getId());
     pessoaEntity.setNomeCompleto(pessoaBO.getNomeCompleto());
     pessoaEntity.setCpf(pessoaBO.getCpf());
     pessoaEntity.setDataNascimento(pessoaBO.getDataNascimento());
@@ -19,13 +20,13 @@ public class PessoaMapper {
   }
 
   public static PessoaBO toBO(PessoaEntity pessoaEntity) {
-    PessoaBO pessoaBO = new PessoaBO();
-    pessoaBO.setNomeCompleto(pessoaEntity.getNomeCompleto());
-    pessoaBO.setCpf(pessoaEntity.getCpf());
-    pessoaBO.setDataNascimento(pessoaEntity.getDataNascimento());
-    pessoaBO.setEmail(pessoaEntity.getEmail());
-    pessoaBO.setTelefone(pessoaEntity.getTelefone());
-    return pessoaBO;
+    return new PessoaBO(
+        pessoaEntity.getId(),
+        pessoaEntity.getNomeCompleto(),
+        pessoaEntity.getCpf(),
+        pessoaEntity.getDataNascimento(),
+        pessoaEntity.getEmail(),
+        pessoaEntity.getTelefone());
   }
 
 }

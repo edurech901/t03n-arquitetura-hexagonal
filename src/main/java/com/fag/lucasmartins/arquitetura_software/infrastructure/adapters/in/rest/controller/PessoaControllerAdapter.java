@@ -1,5 +1,6 @@
 package com.fag.lucasmartins.arquitetura_software.infrastructure.adapters.in.rest.controller;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -29,7 +30,7 @@ public class PessoaControllerAdapter {
 
     PessoaDTO pessoaDTOCadastrada = PessoaDTOMapper.toDto(pessoaBOCadastrada);
 
-    return ResponseEntity.ok(pessoaDTOCadastrada);
+    return ResponseEntity.status(HttpStatus.CREATED).body(pessoaDTOCadastrada);
   }
 
 }
